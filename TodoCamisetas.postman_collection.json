@@ -1,0 +1,2806 @@
+{
+  "info": {
+    "_postman_id": "8fb4b4d1-36e0-4c81-9467-7ad1ee6b1d56",
+    "name": "TodoCamisetas API",
+    "description": "API RESTful para gestión de inventario y clientes de TodoCamisetas. Empresa mayorista de camisetas de fútbol fundada en Santiago, Chile.\n\nContact Support:\n Email: admin@todocamisetas.cl",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53648225",
+    "_collection_link": "https://go.postman.co/collection/53648225-8fb4b4d1-36e0-4c81-9467-7ad1ee6b1d56?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "camisetas",
+      "item": [
+        {
+          "name": "{id}",
+          "item": [
+            {
+              "name": "precio",
+              "item": [
+                {
+                  "name": "{clienteId}",
+                  "item": [
+                    {
+                      "name": "Obtener precio final según cliente",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/camisetas/:id/precio/:clienteId",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "camisetas",
+                            ":id",
+                            "precio",
+                            ":clienteId"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "9175"
+                            },
+                            {
+                              "key": "clienteId",
+                              "value": "9175"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "Precio final calculado correctamente",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/camisetas/:id/precio/:clienteId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "camisetas",
+                                ":id",
+                                "precio",
+                                ":clienteId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "9175"
+                                },
+                                {
+                                  "key": "clienteId",
+                                  "value": "9175"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"camiseta\": \"Camiseta Local 2025 - Selección Chilena\",\n  \"club\": \"Selección Chilena\",\n  \"tallas\": [\n    {\n      \"id\": 1,\n      \"camiseta_id\": 1,\n      \"talla\": \"M\",\n      \"created_at\": \"2025-01-01T00:00:00Z\",\n      \"updated_at\": \"2025-01-01T00:00:00Z\"\n    },\n    {\n      \"id\": 1,\n      \"camiseta_id\": 1,\n      \"talla\": \"M\",\n      \"created_at\": \"2025-01-01T00:00:00Z\",\n      \"updated_at\": \"2025-01-01T00:00:00Z\"\n    }\n  ],\n  \"precio_base\": 45000,\n  \"precio_oferta\": 38000,\n  \"cliente\": \"90minutos\",\n  \"categoria\": \"Preferencial\",\n  \"precio_final\": 38000\n}"
+                        },
+                        {
+                          "name": "Cliente inactivo",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/camisetas/:id/precio/:clienteId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "camisetas",
+                                ":id",
+                                "precio",
+                                ":clienteId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "9175"
+                                },
+                                {
+                                  "key": "clienteId",
+                                  "value": "9175"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Bad Request",
+                          "code": 400,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                        },
+                        {
+                          "name": "Camiseta o cliente no encontrado",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/camisetas/:id/precio/:clienteId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "camisetas",
+                                ":id",
+                                "precio",
+                                ":clienteId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "9175"
+                                },
+                                {
+                                  "key": "clienteId",
+                                  "value": "9175"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Not Found",
+                          "code": 404,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                        },
+                        {
+                          "name": "Error interno del servidor",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/camisetas/:id/precio/:clienteId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "camisetas",
+                                ":id",
+                                "precio",
+                                ":clienteId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "9175"
+                                },
+                                {
+                                  "key": "clienteId",
+                                  "value": "9175"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Internal Server Error",
+                          "code": 500,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "tallas",
+              "item": [
+                {
+                  "name": "{tallaId}",
+                  "item": [
+                    {
+                      "name": "Actualizar una talla de una camiseta",
+                      "request": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"talla\": \"XL\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/camisetas/:id/tallas/:tallaId",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "camisetas",
+                            ":id",
+                            "tallas",
+                            ":tallaId"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "9175"
+                            },
+                            {
+                              "key": "tallaId",
+                              "value": "9175"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "Talla actualizada correctamente",
+                          "originalRequest": {
+                            "method": "PUT",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"talla\": \"XL\"\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/camisetas/:id/tallas/:tallaId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "camisetas",
+                                ":id",
+                                "tallas",
+                                ":tallaId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "9175"
+                                },
+                                {
+                                  "key": "tallaId",
+                                  "value": "9175"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"id\": 1,\n  \"camiseta_id\": 1,\n  \"talla\": \"M\",\n  \"created_at\": \"2025-01-01T00:00:00Z\",\n  \"updated_at\": \"2025-01-01T00:00:00Z\"\n}"
+                        },
+                        {
+                          "name": "Camiseta o talla no encontrada",
+                          "originalRequest": {
+                            "method": "PUT",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"talla\": \"XL\"\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/camisetas/:id/tallas/:tallaId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "camisetas",
+                                ":id",
+                                "tallas",
+                                ":tallaId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "9175"
+                                },
+                                {
+                                  "key": "tallaId",
+                                  "value": "9175"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Not Found",
+                          "code": 404,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                        },
+                        {
+                          "name": "Error de validación",
+                          "originalRequest": {
+                            "method": "PUT",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"talla\": \"XL\"\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/camisetas/:id/tallas/:tallaId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "camisetas",
+                                ":id",
+                                "tallas",
+                                ":tallaId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "9175"
+                                },
+                                {
+                                  "key": "tallaId",
+                                  "value": "9175"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+                          "code": 422,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                        },
+                        {
+                          "name": "Error interno del servidor",
+                          "originalRequest": {
+                            "method": "PUT",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"talla\": \"XL\"\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/camisetas/:id/tallas/:tallaId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "camisetas",
+                                ":id",
+                                "tallas",
+                                ":tallaId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "9175"
+                                },
+                                {
+                                  "key": "tallaId",
+                                  "value": "9175"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Internal Server Error",
+                          "code": 500,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Eliminar una talla de una camiseta",
+                      "request": {
+                        "method": "DELETE",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/camisetas/:id/tallas/:tallaId",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "camisetas",
+                            ":id",
+                            "tallas",
+                            ":tallaId"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "9175"
+                            },
+                            {
+                              "key": "tallaId",
+                              "value": "9175"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "Talla eliminada correctamente",
+                          "originalRequest": {
+                            "method": "DELETE",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/camisetas/:id/tallas/:tallaId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "camisetas",
+                                ":id",
+                                "tallas",
+                                ":tallaId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "9175"
+                                },
+                                {
+                                  "key": "tallaId",
+                                  "value": "9175"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"message\": \"Talla eliminada correctamente\"\n}"
+                        },
+                        {
+                          "name": "Camiseta o talla no encontrada",
+                          "originalRequest": {
+                            "method": "DELETE",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/camisetas/:id/tallas/:tallaId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "camisetas",
+                                ":id",
+                                "tallas",
+                                ":tallaId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "9175"
+                                },
+                                {
+                                  "key": "tallaId",
+                                  "value": "9175"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Not Found",
+                          "code": 404,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                        },
+                        {
+                          "name": "Error interno del servidor",
+                          "originalRequest": {
+                            "method": "DELETE",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "application/json"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/camisetas/:id/tallas/:tallaId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "camisetas",
+                                ":id",
+                                "tallas",
+                                ":tallaId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "9175"
+                                },
+                                {
+                                  "key": "tallaId",
+                                  "value": "9175"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "Internal Server Error",
+                          "code": 500,
+                          "_postman_previewlanguage": "json",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "application/json"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Listar tallas de una camiseta",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/camisetas/:id/tallas",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "camisetas",
+                        ":id",
+                        "tallas"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Lista de tallas obtenida correctamente",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/camisetas/:id/tallas",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "camisetas",
+                            ":id",
+                            "tallas"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "9175"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "[\n  {\n    \"id\": 1,\n    \"camiseta_id\": 1,\n    \"talla\": \"M\",\n    \"created_at\": \"2025-01-01T00:00:00Z\",\n    \"updated_at\": \"2025-01-01T00:00:00Z\"\n  },\n  {\n    \"id\": 1,\n    \"camiseta_id\": 1,\n    \"talla\": \"M\",\n    \"created_at\": \"2025-01-01T00:00:00Z\",\n    \"updated_at\": \"2025-01-01T00:00:00Z\"\n  }\n]"
+                    },
+                    {
+                      "name": "Camiseta no encontrada",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/camisetas/:id/tallas",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "camisetas",
+                            ":id",
+                            "tallas"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "9175"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                    },
+                    {
+                      "name": "Error interno del servidor",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/camisetas/:id/tallas",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "camisetas",
+                            ":id",
+                            "tallas"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "9175"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Agregar una talla a una camiseta",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"talla\": \"M\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/camisetas/:id/tallas",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "camisetas",
+                        ":id",
+                        "tallas"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "Talla agregada correctamente",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"talla\": \"M\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/camisetas/:id/tallas",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "camisetas",
+                            ":id",
+                            "tallas"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "9175"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 1,\n  \"camiseta_id\": 1,\n  \"talla\": \"M\",\n  \"created_at\": \"2025-01-01T00:00:00Z\",\n  \"updated_at\": \"2025-01-01T00:00:00Z\"\n}"
+                    },
+                    {
+                      "name": "Camiseta no encontrada",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"talla\": \"M\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/camisetas/:id/tallas",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "camisetas",
+                            ":id",
+                            "tallas"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "9175"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                    },
+                    {
+                      "name": "Error de validación",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"talla\": \"M\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/camisetas/:id/tallas",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "camisetas",
+                            ":id",
+                            "tallas"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "9175"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+                      "code": 422,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                    },
+                    {
+                      "name": "Error interno del servidor",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"talla\": \"M\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/camisetas/:id/tallas",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "camisetas",
+                            ":id",
+                            "tallas"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "9175"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Obtener una camiseta por ID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/camisetas/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "camisetas",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "9175"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Camiseta encontrada",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/camisetas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "camisetas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"titulo\": \"Camiseta Local 2025 - Selección Chilena\",\n  \"club\": \"Selección Chilena\",\n  \"pais\": \"Chile\",\n  \"tipo\": \"Local\",\n  \"color\": \"Rojo y Azul\",\n  \"precio\": 45000,\n  \"precio_oferta\": 38000,\n  \"detalles\": \"Edición aniversario 2025\",\n  \"codigo_producto\": \"SCL2025L\",\n  \"tallas\": [\n    {\n      \"id\": 1,\n      \"camiseta_id\": 1,\n      \"talla\": \"M\",\n      \"created_at\": \"2025-01-01T00:00:00Z\",\n      \"updated_at\": \"2025-01-01T00:00:00Z\"\n    },\n    {\n      \"id\": 1,\n      \"camiseta_id\": 1,\n      \"talla\": \"M\",\n      \"created_at\": \"2025-01-01T00:00:00Z\",\n      \"updated_at\": \"2025-01-01T00:00:00Z\"\n    }\n  ],\n  \"created_at\": \"2025-01-01T00:00:00Z\",\n  \"updated_at\": \"2025-01-01T00:00:00Z\"\n}"
+                },
+                {
+                  "name": "Camiseta no encontrada",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/camisetas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "camisetas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                },
+                {
+                  "name": "Error interno del servidor",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/camisetas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "camisetas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Actualizar una camiseta",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"titulo\": \"Camiseta Actualizada\",\n  \"precio\": 50000\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/camisetas/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "camisetas",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "9175"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Camiseta actualizada correctamente",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"titulo\": \"Camiseta Actualizada\",\n  \"precio\": 50000\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/camisetas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "camisetas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"titulo\": \"Camiseta Local 2025 - Selección Chilena\",\n  \"club\": \"Selección Chilena\",\n  \"pais\": \"Chile\",\n  \"tipo\": \"Local\",\n  \"color\": \"Rojo y Azul\",\n  \"precio\": 45000,\n  \"precio_oferta\": 38000,\n  \"detalles\": \"Edición aniversario 2025\",\n  \"codigo_producto\": \"SCL2025L\",\n  \"tallas\": [\n    {\n      \"id\": 1,\n      \"camiseta_id\": 1,\n      \"talla\": \"M\",\n      \"created_at\": \"2025-01-01T00:00:00Z\",\n      \"updated_at\": \"2025-01-01T00:00:00Z\"\n    },\n    {\n      \"id\": 1,\n      \"camiseta_id\": 1,\n      \"talla\": \"M\",\n      \"created_at\": \"2025-01-01T00:00:00Z\",\n      \"updated_at\": \"2025-01-01T00:00:00Z\"\n    }\n  ],\n  \"created_at\": \"2025-01-01T00:00:00Z\",\n  \"updated_at\": \"2025-01-01T00:00:00Z\"\n}"
+                },
+                {
+                  "name": "Camiseta no encontrada",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"titulo\": \"Camiseta Actualizada\",\n  \"precio\": 50000\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/camisetas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "camisetas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                },
+                {
+                  "name": "Error de validación",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"titulo\": \"Camiseta Actualizada\",\n  \"precio\": 50000\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/camisetas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "camisetas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                },
+                {
+                  "name": "Error interno del servidor",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"titulo\": \"Camiseta Actualizada\",\n  \"precio\": 50000\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/camisetas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "camisetas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Eliminar una camiseta",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/camisetas/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "camisetas",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "9175"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Camiseta eliminada correctamente",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/camisetas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "camisetas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Camiseta eliminada correctamente\"\n}"
+                },
+                {
+                  "name": "Camiseta no encontrada",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/camisetas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "camisetas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                },
+                {
+                  "name": "Error interno del servidor",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/camisetas/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "camisetas",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Listar todas las camisetas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/camisetas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "camisetas"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Lista de camisetas obtenida correctamente",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/camisetas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "camisetas"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"titulo\": \"Camiseta Local 2025 - Selección Chilena\",\n    \"club\": \"Selección Chilena\",\n    \"pais\": \"Chile\",\n    \"tipo\": \"Local\",\n    \"color\": \"Rojo y Azul\",\n    \"precio\": 45000,\n    \"precio_oferta\": 38000,\n    \"detalles\": \"Edición aniversario 2025\",\n    \"codigo_producto\": \"SCL2025L\",\n    \"tallas\": [\n      {\n        \"id\": 1,\n        \"camiseta_id\": 1,\n        \"talla\": \"M\",\n        \"created_at\": \"2025-01-01T00:00:00Z\",\n        \"updated_at\": \"2025-01-01T00:00:00Z\"\n      },\n      {\n        \"id\": 1,\n        \"camiseta_id\": 1,\n        \"talla\": \"M\",\n        \"created_at\": \"2025-01-01T00:00:00Z\",\n        \"updated_at\": \"2025-01-01T00:00:00Z\"\n      }\n    ],\n    \"created_at\": \"2025-01-01T00:00:00Z\",\n    \"updated_at\": \"2025-01-01T00:00:00Z\"\n  },\n  {\n    \"id\": 1,\n    \"titulo\": \"Camiseta Local 2025 - Selección Chilena\",\n    \"club\": \"Selección Chilena\",\n    \"pais\": \"Chile\",\n    \"tipo\": \"Local\",\n    \"color\": \"Rojo y Azul\",\n    \"precio\": 45000,\n    \"precio_oferta\": 38000,\n    \"detalles\": \"Edición aniversario 2025\",\n    \"codigo_producto\": \"SCL2025L\",\n    \"tallas\": [\n      {\n        \"id\": 1,\n        \"camiseta_id\": 1,\n        \"talla\": \"M\",\n        \"created_at\": \"2025-01-01T00:00:00Z\",\n        \"updated_at\": \"2025-01-01T00:00:00Z\"\n      },\n      {\n        \"id\": 1,\n        \"camiseta_id\": 1,\n        \"talla\": \"M\",\n        \"created_at\": \"2025-01-01T00:00:00Z\",\n        \"updated_at\": \"2025-01-01T00:00:00Z\"\n      }\n    ],\n    \"created_at\": \"2025-01-01T00:00:00Z\",\n    \"updated_at\": \"2025-01-01T00:00:00Z\"\n  }\n]"
+            },
+            {
+              "name": "Error interno del servidor",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/camisetas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "camisetas"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear una nueva camiseta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Camiseta Local 2025 - Selección Chilena\",\n  \"club\": \"Selección Chilena\",\n  \"pais\": \"Chile\",\n  \"tipo\": \"Local\",\n  \"color\": \"Rojo y Azul\",\n  \"precio\": 45000,\n  \"codigo_producto\": \"SCL2025L\",\n  \"precio_oferta\": 38000,\n  \"detalles\": \"Edición aniversario 2025\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/camisetas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "camisetas"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Camiseta creada correctamente",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"titulo\": \"Camiseta Local 2025 - Selección Chilena\",\n  \"club\": \"Selección Chilena\",\n  \"pais\": \"Chile\",\n  \"tipo\": \"Local\",\n  \"color\": \"Rojo y Azul\",\n  \"precio\": 45000,\n  \"codigo_producto\": \"SCL2025L\",\n  \"precio_oferta\": 38000,\n  \"detalles\": \"Edición aniversario 2025\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/camisetas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "camisetas"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"titulo\": \"Camiseta Local 2025 - Selección Chilena\",\n  \"club\": \"Selección Chilena\",\n  \"pais\": \"Chile\",\n  \"tipo\": \"Local\",\n  \"color\": \"Rojo y Azul\",\n  \"precio\": 45000,\n  \"precio_oferta\": 38000,\n  \"detalles\": \"Edición aniversario 2025\",\n  \"codigo_producto\": \"SCL2025L\",\n  \"tallas\": [\n    {\n      \"id\": 1,\n      \"camiseta_id\": 1,\n      \"talla\": \"M\",\n      \"created_at\": \"2025-01-01T00:00:00Z\",\n      \"updated_at\": \"2025-01-01T00:00:00Z\"\n    },\n    {\n      \"id\": 1,\n      \"camiseta_id\": 1,\n      \"talla\": \"M\",\n      \"created_at\": \"2025-01-01T00:00:00Z\",\n      \"updated_at\": \"2025-01-01T00:00:00Z\"\n    }\n  ],\n  \"created_at\": \"2025-01-01T00:00:00Z\",\n  \"updated_at\": \"2025-01-01T00:00:00Z\"\n}"
+            },
+            {
+              "name": "Error de validación",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"titulo\": \"Camiseta Local 2025 - Selección Chilena\",\n  \"club\": \"Selección Chilena\",\n  \"pais\": \"Chile\",\n  \"tipo\": \"Local\",\n  \"color\": \"Rojo y Azul\",\n  \"precio\": 45000,\n  \"codigo_producto\": \"SCL2025L\",\n  \"precio_oferta\": 38000,\n  \"detalles\": \"Edición aniversario 2025\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/camisetas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "camisetas"
+                  ]
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+            },
+            {
+              "name": "Error interno del servidor",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"titulo\": \"Camiseta Local 2025 - Selección Chilena\",\n  \"club\": \"Selección Chilena\",\n  \"pais\": \"Chile\",\n  \"tipo\": \"Local\",\n  \"color\": \"Rojo y Azul\",\n  \"precio\": 45000,\n  \"codigo_producto\": \"SCL2025L\",\n  \"precio_oferta\": 38000,\n  \"detalles\": \"Edición aniversario 2025\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/camisetas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "camisetas"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "clientes",
+      "item": [
+        {
+          "name": "{id}",
+          "item": [
+            {
+              "name": "Obtener un cliente por ID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/clientes/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "9175"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Cliente encontrado",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"nombre_comercial\": \"90minutos\",\n  \"rut\": \"76.123.456-7\",\n  \"direccion\": \"Providencia, Santiago\",\n  \"categoria\": \"Preferencial\",\n  \"contacto_nombre\": \"Juan Pérez\",\n  \"contacto_email\": \"juan@90minutos.cl\",\n  \"porcentaje_oferta\": 15,\n  \"activo\": true,\n  \"created_at\": \"2025-01-01T00:00:00Z\",\n  \"updated_at\": \"2025-01-01T00:00:00Z\"\n}"
+                },
+                {
+                  "name": "Cliente no encontrado",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                },
+                {
+                  "name": "Error interno del servidor",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Actualizar un cliente",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre_comercial\": \"90minutos Updated\",\n  \"porcentaje_oferta\": 20\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/clientes/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "9175"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Cliente actualizado correctamente",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nombre_comercial\": \"90minutos Updated\",\n  \"porcentaje_oferta\": 20\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1,\n  \"nombre_comercial\": \"90minutos\",\n  \"rut\": \"76.123.456-7\",\n  \"direccion\": \"Providencia, Santiago\",\n  \"categoria\": \"Preferencial\",\n  \"contacto_nombre\": \"Juan Pérez\",\n  \"contacto_email\": \"juan@90minutos.cl\",\n  \"porcentaje_oferta\": 15,\n  \"activo\": true,\n  \"created_at\": \"2025-01-01T00:00:00Z\",\n  \"updated_at\": \"2025-01-01T00:00:00Z\"\n}"
+                },
+                {
+                  "name": "Cliente no encontrado",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nombre_comercial\": \"90minutos Updated\",\n  \"porcentaje_oferta\": 20\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                },
+                {
+                  "name": "Error de validación",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nombre_comercial\": \"90minutos Updated\",\n  \"porcentaje_oferta\": 20\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                },
+                {
+                  "name": "Error interno del servidor",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nombre_comercial\": \"90minutos Updated\",\n  \"porcentaje_oferta\": 20\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Desactivar un cliente",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/clientes/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "9175"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Cliente desactivado correctamente",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Cliente desactivado correctamente\"\n}"
+                },
+                {
+                  "name": "El cliente ya está inactivo",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                },
+                {
+                  "name": "Cliente no encontrado",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                },
+                {
+                  "name": "Error interno del servidor",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/clientes/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "clientes",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "9175"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Listar todos los clientes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Lista de clientes obtenida correctamente",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/clientes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"nombre_comercial\": \"90minutos\",\n    \"rut\": \"76.123.456-7\",\n    \"direccion\": \"Providencia, Santiago\",\n    \"categoria\": \"Preferencial\",\n    \"contacto_nombre\": \"Juan Pérez\",\n    \"contacto_email\": \"juan@90minutos.cl\",\n    \"porcentaje_oferta\": 15,\n    \"activo\": true,\n    \"created_at\": \"2025-01-01T00:00:00Z\",\n    \"updated_at\": \"2025-01-01T00:00:00Z\"\n  },\n  {\n    \"id\": 1,\n    \"nombre_comercial\": \"90minutos\",\n    \"rut\": \"76.123.456-7\",\n    \"direccion\": \"Providencia, Santiago\",\n    \"categoria\": \"Preferencial\",\n    \"contacto_nombre\": \"Juan Pérez\",\n    \"contacto_email\": \"juan@90minutos.cl\",\n    \"porcentaje_oferta\": 15,\n    \"activo\": true,\n    \"created_at\": \"2025-01-01T00:00:00Z\",\n    \"updated_at\": \"2025-01-01T00:00:00Z\"\n  }\n]"
+            },
+            {
+              "name": "Error interno del servidor",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/clientes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear un nuevo cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_comercial\": \"90minutos\",\n  \"rut\": \"76.123.456-7\",\n  \"direccion\": \"Providencia, Santiago\",\n  \"categoria\": \"Preferencial\",\n  \"contacto_nombre\": \"Juan Pérez\",\n  \"contacto_email\": \"juan@90minutos.cl\",\n  \"porcentaje_oferta\": 15\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Cliente creado correctamente",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre_comercial\": \"90minutos\",\n  \"rut\": \"76.123.456-7\",\n  \"direccion\": \"Providencia, Santiago\",\n  \"categoria\": \"Preferencial\",\n  \"contacto_nombre\": \"Juan Pérez\",\n  \"contacto_email\": \"juan@90minutos.cl\",\n  \"porcentaje_oferta\": 15\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/clientes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"nombre_comercial\": \"90minutos\",\n  \"rut\": \"76.123.456-7\",\n  \"direccion\": \"Providencia, Santiago\",\n  \"categoria\": \"Preferencial\",\n  \"contacto_nombre\": \"Juan Pérez\",\n  \"contacto_email\": \"juan@90minutos.cl\",\n  \"porcentaje_oferta\": 15,\n  \"activo\": true,\n  \"created_at\": \"2025-01-01T00:00:00Z\",\n  \"updated_at\": \"2025-01-01T00:00:00Z\"\n}"
+            },
+            {
+              "name": "Error de validación",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre_comercial\": \"90minutos\",\n  \"rut\": \"76.123.456-7\",\n  \"direccion\": \"Providencia, Santiago\",\n  \"categoria\": \"Preferencial\",\n  \"contacto_nombre\": \"Juan Pérez\",\n  \"contacto_email\": \"juan@90minutos.cl\",\n  \"porcentaje_oferta\": 15\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/clientes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes"
+                  ]
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+            },
+            {
+              "name": "Error interno del servidor",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre_comercial\": \"90minutos\",\n  \"rut\": \"76.123.456-7\",\n  \"direccion\": \"Providencia, Santiago\",\n  \"categoria\": \"Preferencial\",\n  \"contacto_nombre\": \"Juan Pérez\",\n  \"contacto_email\": \"juan@90minutos.cl\",\n  \"porcentaje_oferta\": 15\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/clientes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "clientes"
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Recurso no encontrado\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api"
+    }
+  ]
+}

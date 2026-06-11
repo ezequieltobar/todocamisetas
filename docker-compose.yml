@@ -1,0 +1,39 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: todocamisetas_app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./src:/var/www
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    networks:
+      - todocamisetas_network
+
+  db:
+    image: mysql:8.0
+    container_name: todocamisetas_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: todocamisetas
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PASSWORD: secret
+      MYSQL_USER: laravel
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - todocamisetas_network
+
+networks:
+  todocamisetas_network:
+    driver: bridge
+
+volumes:
+  db_data:
